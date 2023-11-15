@@ -10,12 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.api.Test;
-import uk.ac.rhul.cs2800.BadTypeException;
-import uk.ac.rhul.cs2800.Entry;
-import uk.ac.rhul.cs2800.Symbol;
-import uk.ac.rhul.cs2800.Type;
 
 class TestEntry {
 

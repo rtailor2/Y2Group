@@ -8,14 +8,9 @@ package application;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-
 import java.util.EmptyStackException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import uk.ac.rhul.cs2800.BadTypeException;
-import uk.ac.rhul.cs2800.Entry;
-import uk.ac.rhul.cs2800.Stack;
-import uk.ac.rhul.cs2800.Symbol;
 
 class TestStack {
   private Stack stack;

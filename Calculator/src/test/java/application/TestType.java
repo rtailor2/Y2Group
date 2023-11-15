@@ -1,9 +1,7 @@
 package application;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import org.junit.jupiter.api.Test;
-import uk.ac.rhul.cs2800.Type;
 
 /**
  * Tests the Type enum.
