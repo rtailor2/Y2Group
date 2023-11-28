@@ -28,10 +28,16 @@
       <TextField id="totalField" fx:id="totalField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
       <Button id="calcButton" fx:id="calcButton" disable="true" lineSpacing="2.0" minHeight="-Infinity" mnemonicParsing="false" prefHeight="38.0" prefWidth="164.0" text="Calculate" textFill="RED" GridPane.columnSpan="2147483647" GridPane.halignment="CENTER" GridPane.rowIndex="3">
          <font>
-            <Font size="20.0" />
+            <Font name="Times New Roman" size="20.0" />
          </font></Button>
-      <Label text="Input:" GridPane.halignment="RIGHT" />
-      <Label text="Answer:" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
+      <Label text="Input:" GridPane.halignment="RIGHT">
+         <font>
+            <Font name="Times New Roman" size="13.0" />
+         </font></Label>
+      <Label text="Answer:" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+         <font>
+            <Font name="Times New Roman" size="13.0" />
+         </font></Label>
       <FlowPane alignment="CENTER" GridPane.columnSpan="2" GridPane.rowIndex="2">
          <children>
             <ButtonBar prefHeight="40.0">
@@ -40,8 +46,14 @@
                      <toggleGroup>
                         <ToggleGroup fx:id="type" />
                      </toggleGroup>
+                     <font>
+                        <Font name="Times New Roman" size="13.0" />
+                     </font>
                   </ToggleButton>
-                  <ToggleButton fx:id="infixCalculatorButton" disable="true" mnemonicParsing="false" text="Standard" toggleGroup="$type" />
+                  <ToggleButton fx:id="infixCalculatorButton" disable="true" mnemonicParsing="false" text="Standard" toggleGroup="$type">
+                     <font>
+                        <Font name="Times New Roman" size="13.0" />
+                     </font></ToggleButton>
               </buttons>
             </ButtonBar>
          </children>
