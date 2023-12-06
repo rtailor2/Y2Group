@@ -116,7 +116,7 @@ class TestNumStack {
  // Testing that the item at the top of the list can be viewed without removing it if there is only
  // one item in the list.
  @Test
- void topNumStackOneItem() {
+ void topNumStackOneItem() throws EmptyStackException, BadTypeException {
    float entry = 4.6f;
    numStack.push(entry);
    float topEntry = numStack.top();
@@ -157,7 +157,7 @@ class TestNumStack {
  // Testing that the item at the top of the list can be viewed and not removed if there are
  // multiple items in the list.
  @Test
- void topAfterMutiplePops() {
+ void topAfterMutiplePops() throws EmptyStackException, BadTypeException {
    float entry = 2.89f;
    numStack.push(entry);
    numStack.push(2.98f);
