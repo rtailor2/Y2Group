@@ -7,11 +7,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class TestStrStack {
-  private StrStack opStack;
+  private StrStack strStack;
 
   @BeforeEach
   public void setup() {
-    opStack = new StrStack();
+    strStack = new StrStack();
   }
 
  //Test 1
@@ -19,7 +19,7 @@ class TestStrStack {
  // Title: TestStack Test 1 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
  void testOpStackSizeZero() {
-   assertEquals(opStack.size(), 0, "Test a newly created stack to see that it has size zero.");
+   assertEquals(strStack.size(), 0, "Test a newly created stack to see that it has size zero.");
  }
 
  // Test 2 and Test 13 (modifications)
@@ -27,10 +27,10 @@ class TestStrStack {
  // Title: TestStack Test 2 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
  void testPushIncreasesSize() {
-   assertEquals(opStack.size(), 0, "Test that the size of the stack initally is 0.");
+   assertEquals(strStack.size(), 0, "Test that the size of the stack initally is 0.");
 //   Entry entry = new Entry(5);
-   opStack.push(Symbol.RIGHT_BRACKET);
-   assertEquals(opStack.size(), 1, "Test that the push increases the size of an empty stack.");
+   strStack.push("h");
+   assertEquals(strStack.size(), 1, "Test that the push increases the size of an empty stack.");
  }
 
  // Test 3
@@ -38,7 +38,7 @@ class TestStrStack {
  // Title: TestStack Test 3 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
  void testEmptyPopThrowsException() {
-   assertThrows(EmptyStackException.class, () -> opStack.pop(),
+   assertThrows(EmptyStackException.class, () -> strStack.pop(),
        "You cannot pop from an empty stack.");
  }
 
@@ -49,11 +49,11 @@ class TestStrStack {
  @Test
  void pushThenPopThrowsException() throws BadTypeException {
 //   Entry entry = new Entry(5.0f);
-   opStack.push(Symbol.DIVIDE);
-   Symbol poppedEntry = opStack.pop();
-   assertEquals(poppedEntry, Symbol.DIVIDE, "Pushing a divide then popping it should return divide.");
-   assertEquals(opStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
-   assertThrows(EmptyStackException.class, () -> opStack.pop(),
+   strStack.push("l");
+   String poppedEntry = strStack.pop();
+   assertEquals(poppedEntry, "l", "Pushing a divide then popping it should return divide.");
+   assertEquals(strStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
+   assertThrows(EmptyStackException.class, () -> strStack.pop(),
        "Push, pop; pop should throw an exception.");
  }
 
@@ -64,18 +64,18 @@ class TestStrStack {
  @Test
  void pushTwiceThenPop() throws EmptyStackException, BadTypeException {
 //   Symbol entry1 = Symbol.LEFT_BRACKET;
-   opStack.push(Symbol.LEFT_BRACKET);
+   strStack.push("a");
    
 //   entry1 = Symbol.TIME;
-   opStack.push(Symbol.TIME);
+   strStack.push("bb");
    
-   assertEquals(opStack.size(), 2, "Pushing twice should give size 2.");
-   assertEquals(opStack.pop(), Symbol.TIME,
+   assertEquals(strStack.size(), 2, "Pushing twice should give size 2.");
+   assertEquals(strStack.pop(), "bb",
        "Pushing twice then popping should return the second thing pushed.");
-   assertEquals(opStack.pop(), Symbol.LEFT_BRACKET,
+   assertEquals(strStack.pop(), "a",
        "Pushing twice and then popping once should return the first thing pushed.");
-   assertEquals(opStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
-   assertThrows(EmptyStackException.class, () -> opStack.pop(),
+   assertEquals(strStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
+   assertThrows(EmptyStackException.class, () -> strStack.pop(),
        "Push, pop; pop should throw an exception.");
  }
 
@@ -86,9 +86,9 @@ class TestStrStack {
  void pushLots() {
    
    for (int index = 0; index < 1000; index++) {
-     Symbol entry = Symbol.PLUS;
-     opStack.push(entry);
-     assertEquals(opStack.size, index + 1, "Pushing should increase the size.");
+     String entry = "pushing lots...";
+     strStack.push(entry);
+     assertEquals(strStack.size, index + 1, "Pushing should increase the size.");
    }
  }
 
@@ -96,19 +96,19 @@ class TestStrStack {
  // Testing that items can be added to the stack that are non-number tokens.
  @Test
  void pushNonNumberToken() {
-   Symbol entry1 = Symbol.DIVIDE;
-   opStack.push(entry1);
-   assertEquals(opStack.size(), 1, "Pushing one non-number token should return 1.");
-   Symbol entry2 = Symbol.RIGHT_BRACKET;
-   opStack.push(entry2);
-   assertEquals(opStack.size(), 2, "Pushing one non-number token after another should return 2.");
+   String entry1 = "entry1";
+   strStack.push(entry1);
+   assertEquals(strStack.size(), 1, "Pushing one non-number token should return 1.");
+   String entry2 = "entry2";
+   strStack.push(entry2);
+   assertEquals(strStack.size(), 2, "Pushing one non-number token after another should return 2.");
  }
 
  // Test 8
  // Testing that the item at the top of the stack can be viewed without removing it.
  @Test
  void topOpStackNoItems() {
-   assertThrows(EmptyStackException.class, () -> opStack.top(),
+   assertThrows(EmptyStackException.class, () -> strStack.top(),
        "No items in the list, top should throw an exception.");
  }
 
@@ -117,9 +117,9 @@ class TestStrStack {
  // one item in the list.
  @Test
  void topOpStackOneItem() throws EmptyStackException, BadTypeException {
-   Symbol entry = Symbol.LEFT_BRACKET;
-   opStack.push(entry);
-   Symbol topEntry = opStack.top();
+   String entry = "oneItem!";
+   strStack.push(entry);
+   String topEntry = strStack.top();
    assertEquals(entry, topEntry,
        "Checking whether the top-most item in the array equates "
        + "to the actual top value within the array.");
@@ -130,12 +130,12 @@ class TestStrStack {
  // more than one items in the list.
  @Test
  void topOpStackMultipleItems() throws EmptyStackException, BadTypeException {
-   Symbol entry = Symbol.TIME;
-   opStack.push(entry);
-   entry = Symbol.DIVIDE;
-   opStack.push(entry);
+   String entry = "more";
+   strStack.push(entry);
+   entry = "than one?!";
+   strStack.push(entry);
    // Adding two new items on to the list.
-   Symbol topEntry = opStack.top();
+   String topEntry = strStack.top();
    assertEquals(entry, topEntry,
        "Checking whether the top-most item in the array equates "
        + "to the actual top value within the array.");
@@ -146,10 +146,10 @@ class TestStrStack {
  // already been popped.
  @Test
  void topAfterOnePop() throws EmptyStackException, BadTypeException {
-   Symbol entry = Symbol.MINUS;
-   opStack.push(entry);
-   opStack.pop();
-   assertThrows(EmptyStackException.class, () -> opStack.top(),
+   String entry = "only one!";
+   strStack.push(entry);
+   strStack.pop();
+   assertThrows(EmptyStackException.class, () -> strStack.top(),
        "No items in the list, top should throw an exception.");
  }
 
@@ -158,12 +158,12 @@ class TestStrStack {
  // multiple items in the list.
  @Test
  void topAfterMutiplePops() throws EmptyStackException, BadTypeException {
-   Symbol entry = Symbol.PLUS;
-   opStack.push(entry);
-   opStack.push(Symbol.RIGHT_BRACKET);
+   String entry = "popping...";
+   strStack.push(entry);
+   strStack.push("pushing...");
    // Adding two new items on to the list.
-   opStack.pop();
-   Symbol topEntry = opStack.top();
+   strStack.pop();
+   String topEntry = strStack.top();
    assertEquals(entry, topEntry,
        "Checking whether the top-most item in the array equates "
        + "to the actual top value within the array.");
