@@ -7,11 +7,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class TestOpStack {
-  private NumStack numStack;
+  private OpStack opStack;
 
   @BeforeEach
   public void setup() {
-    numStack = new NumStack();
+    opStack = new OpStack();
   }
 
  //Test 1
@@ -19,7 +19,7 @@ class TestOpStack {
  // Title: TestStack Test 1 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
  void testNumStackSizeZero() {
-   assertEquals(numStack.size(), 0, "Test a newly created stack to see that it has size zero.");
+   assertEquals(opStack.size(), 0, "Test a newly created stack to see that it has size zero.");
  }
 
  // Test 2 and Test 13 (modifications)
@@ -27,10 +27,10 @@ class TestOpStack {
  // Title: TestStack Test 2 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
  void testPushIncreasesSize() {
-   assertEquals(numStack.size(), 0, "Test that the size of the stack initally is 0.");
+   assertEquals(opStack.size(), 0, "Test that the size of the stack initally is 0.");
 //   Entry entry = new Entry(5);
-   numStack.push(5);
-   assertEquals(numStack.size(), 1, "Test that the push increases the size of an empty stack.");
+   opStack.push(5);
+   assertEquals(opStack.size(), 1, "Test that the push increases the size of an empty stack.");
  }
 
  // Test 3
@@ -38,7 +38,7 @@ class TestOpStack {
  // Title: TestStack Test 3 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
  void testEmptyPopThrowsException() {
-   assertThrows(EmptyStackException.class, () -> numStack.pop(),
+   assertThrows(EmptyStackException.class, () -> opStack.pop(),
        "You cannot pop from an empty stack.");
  }
 
@@ -49,11 +49,11 @@ class TestOpStack {
  @Test
  void pushThenPopThrowsException() throws BadTypeException {
 //   Entry entry = new Entry(5.0f);
-   numStack.push(5.0f);
-   float poppedEntry = numStack.pop();
+   opStack.push(5.0f);
+   float poppedEntry = opStack.pop();
    assertEquals(poppedEntry, 5, "Pushing a five then popping it should return 5.");
-   assertEquals(numStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
-   assertThrows(EmptyStackException.class, () -> numStack.pop(),
+   assertEquals(opStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
+   assertThrows(EmptyStackException.class, () -> opStack.pop(),
        "Push, pop; pop should throw an exception.");
  }
 
@@ -64,18 +64,18 @@ class TestOpStack {
  @Test
  void pushTwiceThenPop() throws EmptyStackException, BadTypeException {
    float entry1 = 5.9f;
-   numStack.push(entry1);
+   opStack.push(entry1);
    
    entry1 = 17.3f;
-   numStack.push(entry1);
+   opStack.push(entry1);
    
-   assertEquals(numStack.size(), 2, "Pushing twice should give size 2.");
-   assertEquals(numStack.pop(), 17.3f,
+   assertEquals(opStack.size(), 2, "Pushing twice should give size 2.");
+   assertEquals(opStack.pop(), 17.3f,
        "Pushing twice then popping should return the second thing pushed.");
-   assertEquals(numStack.pop(), 5.9f,
+   assertEquals(opStack.pop(), 5.9f,
        "Pushing twice and then popping once should return the first thing pushed.");
-   assertEquals(numStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
-   assertThrows(EmptyStackException.class, () -> numStack.pop(),
+   assertEquals(opStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
+   assertThrows(EmptyStackException.class, () -> opStack.pop(),
        "Push, pop; pop should throw an exception.");
  }
 
@@ -87,8 +87,8 @@ class TestOpStack {
    
    for (int index = 0; index < 1000; index++) {
      float entry = index + 5;
-     numStack.push(entry);
-     assertEquals(numStack.size, index + 1, "Pushing should increase the size.");
+     opStack.push(entry);
+     assertEquals(opStack.size, index + 1, "Pushing should increase the size.");
    }
  }
 
@@ -108,7 +108,7 @@ class TestOpStack {
  // Testing that the item at the top of the stack can be viewed without removing it.
  @Test
  void topNumStackNoItems() {
-   assertThrows(EmptyStackException.class, () -> numStack.top(),
+   assertThrows(EmptyStackException.class, () -> opStack.top(),
        "No items in the list, top should throw an exception.");
  }
 
@@ -118,8 +118,8 @@ class TestOpStack {
  @Test
  void topNumStackOneItem() throws EmptyStackException, BadTypeException {
    float entry = 4.6f;
-   numStack.push(entry);
-   float topEntry = numStack.top();
+   opStack.push(entry);
+   float topEntry = opStack.top();
    assertEquals(entry, topEntry,
        "Checking whether the top-most item in the array equates "
        + "to the actual top value within the array.");
@@ -131,11 +131,11 @@ class TestOpStack {
  @Test
  void topNumStackMultipleItems() throws EmptyStackException, BadTypeException {
    float entry = 1.38f;
-   numStack.push(entry);
+   opStack.push(entry);
    entry = 2.98f;
-   numStack.push(entry);
+   opStack.push(entry);
    // Adding two new items on to the list.
-   float topEntry = numStack.top();
+   float topEntry = opStack.top();
    assertEquals(entry, topEntry,
        "Checking whether the top-most item in the array equates "
        + "to the actual top value within the array.");
@@ -147,9 +147,9 @@ class TestOpStack {
  @Test
  void topAfterOnePop() throws EmptyStackException, BadTypeException {
    float entry = 3.54f;
-   numStack.push(entry);
-   numStack.pop();
-   assertThrows(EmptyStackException.class, () -> numStack.top(),
+   opStack.push(entry);
+   opStack.pop();
+   assertThrows(EmptyStackException.class, () -> opStack.top(),
        "No items in the list, top should throw an exception.");
  }
 
@@ -159,11 +159,11 @@ class TestOpStack {
  @Test
  void topAfterMutiplePops() throws EmptyStackException, BadTypeException {
    float entry = 2.89f;
-   numStack.push(entry);
-   numStack.push(2.98f);
+   opStack.push(entry);
+   opStack.push(2.98f);
    // Adding two new items on to the list.
-   numStack.pop();
-   float topEntry = numStack.top();
+   opStack.pop();
+   float topEntry = opStack.top();
    assertEquals(entry, topEntry,
        "Checking whether the top-most item in the array equates "
        + "to the actual top value within the array.");
