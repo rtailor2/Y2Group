@@ -35,7 +35,7 @@ public class OpStack {
   }
 
   /**
-   * Pops the stop symbol from the stack.
+   * Pops the top symbol from the stack.
    * 
    * @return The popped value.
    * @throws EmptyStackException if the stack is empty.
