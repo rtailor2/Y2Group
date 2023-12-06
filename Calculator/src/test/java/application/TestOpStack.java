@@ -18,7 +18,7 @@ class TestOpStack {
  // Testing a newly created stack to see that it has size zero.
  // Title: TestStack Test 1 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
- void testNumStackSizeZero() {
+ void testOpStackSizeZero() {
    assertEquals(opStack.size(), 0, "Test a newly created stack to see that it has size zero.");
  }
 
@@ -63,11 +63,11 @@ class TestOpStack {
  // Title: TestStack Test 5 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
  void pushTwiceThenPop() throws EmptyStackException, BadTypeException {
-   Symbol entry1 = Symbol.LEFT_BRACKET;
-   opStack.push(entry1);
+//   Symbol entry1 = Symbol.LEFT_BRACKET;
+   opStack.push(Symbol.LEFT_BRACKET);
    
-   entry1 = Symbol.TIME;
-   opStack.push(entry1);
+//   entry1 = Symbol.TIME;
+   opStack.push(Symbol.TIME);
    
    assertEquals(opStack.size(), 2, "Pushing twice should give size 2.");
    assertEquals(opStack.pop(), Symbol.TIME,
@@ -92,22 +92,22 @@ class TestOpStack {
    }
  }
 
-// // Test 7
-// // Testing that items can be added to the stack that are non-number tokens.
-// @Test
-// void pushNonNumberToken() {
-//   Entry entry1 = new Entry("+");
-//   numStack.push(entry1);
-//   assertEquals(numStack.size(), 1, "Pushing one non-number token should return 1.");
-//   Entry entry2 = new Entry(")");
-//   numStack.push(entry2);
-//   assertEquals(numStack.size(), 2, "Pushing one non-number token after another should return 2.");
-// }
+ // Test 7
+ // Testing that items can be added to the stack that are non-number tokens.
+ @Test
+ void pushNonNumberToken() {
+   Symbol entry1 = Symbol.DIVIDE;
+   opStack.push(entry1);
+   assertEquals(opStack.size(), 1, "Pushing one non-number token should return 1.");
+   Symbol entry2 = Symbol.RIGHT_BRACKET;
+   opStack.push(entry2);
+   assertEquals(opStack.size(), 2, "Pushing one non-number token after another should return 2.");
+ }
 
  // Test 8
  // Testing that the item at the top of the stack can be viewed without removing it.
  @Test
- void topNumStackNoItems() {
+ void topOpStackNoItems() {
    assertThrows(EmptyStackException.class, () -> opStack.top(),
        "No items in the list, top should throw an exception.");
  }
@@ -116,7 +116,7 @@ class TestOpStack {
  // Testing that the item at the top of the list can be viewed without removing it if there is only
  // one item in the list.
  @Test
- void topNumStackOneItem() throws EmptyStackException, BadTypeException {
+ void topOpStackOneItem() throws EmptyStackException, BadTypeException {
    Symbol entry = Symbol.LEFT_BRACKET;
    opStack.push(entry);
    Symbol topEntry = opStack.top();
@@ -129,7 +129,7 @@ class TestOpStack {
  // Testing that the item at the top of the list can be viewed without removing it if there are
  // more than one items in the list.
  @Test
- void topNumStackMultipleItems() throws EmptyStackException, BadTypeException {
+ void topOpStackMultipleItems() throws EmptyStackException, BadTypeException {
    Symbol entry = Symbol.TIME;
    opStack.push(entry);
    entry = Symbol.DIVIDE;
