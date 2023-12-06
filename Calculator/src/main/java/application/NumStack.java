@@ -21,8 +21,6 @@ public class NumStack {
 
   public Entry pop() throws EmptyStackException {
     try {
-      this.entries.remove(this.size - 1);
-      this.size--;
       Entry popped = this.entries.get(this.size - 1);
       this.entries.remove(this.size - 1);
       this.size--;
@@ -41,4 +39,5 @@ public class NumStack {
       // Fetching the last item in the array before it'll be removed from the array.
       return popped; // Returning the popped item from the array.
     }
+  }
 }
