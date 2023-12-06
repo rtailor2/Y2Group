@@ -49,10 +49,10 @@ class TestStrStack {
  @Test
  void pushThenPopThrowsException() throws BadTypeException {
 //   Entry entry = new Entry(5.0f);
-   strStack.push("l");
+   strStack.push("1");
    String poppedEntry = strStack.pop();
-   assertEquals(poppedEntry, "l", "Pushing a divide then popping it should return divide.");
-   assertEquals(strStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
+   assertEquals(poppedEntry, "1", "Pushing a string then popping it should return the string.");
+   assertEquals(strStack.size(), 0, "Pushing a string then popping it should give an empty stack.");
    assertThrows(EmptyStackException.class, () -> strStack.pop(),
        "Push, pop; pop should throw an exception.");
  }
