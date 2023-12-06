@@ -6,7 +6,7 @@ import java.util.EmptyStackException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class NumStackTest {
+class TestNumStack {
   private NumStack numStack;
 
   @BeforeEach
