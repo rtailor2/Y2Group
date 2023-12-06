@@ -14,12 +14,12 @@ class TestNumStack {
     numStack = new NumStack();
   }
 
-//Test 1
+ //Test 1
  // Testing a newly created stack to see that it has size zero.
  // Title: TestStack Test 1 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
  void testStackSizeZero() {
-   assertEquals(stack.size(), 0, "Test a newly created stack to see that it has size zero.");
+   assertEquals(numStack.size(), 0, "Test a newly created stack to see that it has size zero.");
  }
 
  // Test 2 and Test 13 (modifications)
@@ -27,10 +27,10 @@ class TestNumStack {
  // Title: TestStack Test 2 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
  void testPushIncreasesSize() {
-   assertEquals(stack.size(), 0, "Test that the size of the stack initally is 0.");
+   assertEquals(numStack.size(), 0, "Test that the size of the stack initally is 0.");
    Entry entry = new Entry(5);
-   stack.push(entry);
-   assertEquals(stack.size(), 1, "Test that the push increases the size of an empty stack.");
+   numStack.push(entry);
+   assertEquals(numStack.size(), 1, "Test that the push increases the size of an empty stack.");
  }
 
  // Test 3
@@ -38,7 +38,7 @@ class TestNumStack {
  // Title: TestStack Test 3 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
  void testEmptyPopThrowsException() {
-   assertThrows(EmptyStackException.class, () -> stack.pop(),
+   assertThrows(EmptyStackException.class, () -> numStack.pop(),
        "You cannot pop from an empty stack.");
  }
 
@@ -49,11 +49,11 @@ class TestNumStack {
  @Test
  void pushThenPopThrowsException() throws BadTypeException {
    Entry entry = new Entry(5.0f);
-   stack.push(entry);
-   Entry poppedEntry = stack.pop();
+   numStack.push(entry);
+   Entry poppedEntry = numStack.pop();
    assertEquals(poppedEntry.getValue(), 5, "Pushing a five then popping it should return 5.");
-   assertEquals(stack.size(), 0, "Pushing a five then popping it should give an empty stack.");
-   assertThrows(EmptyStackException.class, () -> stack.pop(),
+   assertEquals(numStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
+   assertThrows(EmptyStackException.class, () -> numStack.pop(),
        "Push, pop; pop should throw an exception.");
  }
 
@@ -64,18 +64,18 @@ class TestNumStack {
  @Test
  void pushTwiceThenPop() throws EmptyStackException, BadTypeException {
    Entry entry1 = new Entry(5.9f);
-   stack.push(entry1);
+   numStack.push(entry1);
    
    entry1 = new Entry(17.3f);
-   stack.push(entry1);
+   numStack.push(entry1);
    
-   assertEquals(stack.size(), 2, "Pushing twice should give size 2.");
-   assertEquals(stack.pop().getValue(), 17.3f,
+   assertEquals(numStack.size(), 2, "Pushing twice should give size 2.");
+   assertEquals(numStack.pop().getValue(), 17.3f,
        "Pushing twice then popping should return the second thing pushed.");
-   assertEquals(stack.pop().getValue(), 5.9f,
+   assertEquals(numStack.pop().getValue(), 5.9f,
        "Pushing twice and then popping once should return the first thing pushed.");
-   assertEquals(stack.size(), 0, "Pushing a five then popping it should give an empty stack.");
-   assertThrows(EmptyStackException.class, () -> stack.pop(),
+   assertEquals(numStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
+   assertThrows(EmptyStackException.class, () -> numStack.pop(),
        "Push, pop; pop should throw an exception.");
  }
 
@@ -87,8 +87,8 @@ class TestNumStack {
    Entry entry;
    for (int index = 0; index < 1000; index++) {
      entry = new Entry(index + 5);
-     stack.push(entry);
-     assertEquals(stack.size, index + 1, "Pushing should increase the size.");
+     numStack.push(entry);
+     assertEquals(numStack.size, index + 1, "Pushing should increase the size.");
    }
  }
 
@@ -97,18 +97,18 @@ class TestNumStack {
  @Test
  void pushNonNumberToken() {
    Entry entry1 = new Entry("+");
-   stack.push(entry1);
-   assertEquals(stack.size(), 1, "Pushing one non-number token should return 1.");
+   numStack.push(entry1);
+   assertEquals(numStack.size(), 1, "Pushing one non-number token should return 1.");
    Entry entry2 = new Entry(")");
-   stack.push(entry2);
-   assertEquals(stack.size(), 2, "Pushing one non-number token after another should return 2.");
+   numStack.push(entry2);
+   assertEquals(numStack.size(), 2, "Pushing one non-number token after another should return 2.");
  }
 
  // Test 8
  // Testing that the item at the top of the stack can be viewed without removing it.
  @Test
  void topStackNoItems() {
-   assertThrows(EmptyStackException.class, () -> stack.top(),
+   assertThrows(EmptyStackException.class, () -> numStack.top(),
        "No items in the list, top should throw an exception.");
  }
 
@@ -118,8 +118,8 @@ class TestNumStack {
  @Test
  void topStackOneItem() {
    Entry entry = new Entry(4.6f);
-   stack.push(entry);
-   Entry topEntry = stack.top();
+   numStack.push(entry);
+   Entry topEntry = numStack.top();
    assertEquals(entry, topEntry,
        "Checking whether the top-most item in the array equates "
        + "to the actual top value within the array.");
@@ -131,11 +131,11 @@ class TestNumStack {
  @Test
  void topStackMultipleItems() {
    Entry entry = new Entry(Symbol.MINUS);
-   stack.push(entry);
+   numStack.push(entry);
    entry = new Entry(2.98f);
-   stack.push(entry);
+   numStack.push(entry);
    // Adding two new items on to the list.
-   Entry topEntry = stack.top();
+   Entry topEntry = numStack.top();
    assertEquals(entry, topEntry,
        "Checking whether the top-most item in the array equates "
        + "to the actual top value within the array.");
@@ -147,9 +147,9 @@ class TestNumStack {
  @Test
  void topAfterOnePop() {
    Entry entry = new Entry(Symbol.MINUS);
-   stack.push(entry);
-   stack.pop();
-   assertThrows(EmptyStackException.class, () -> stack.top(),
+   numStack.push(entry);
+   numStack.pop();
+   assertThrows(EmptyStackException.class, () -> numStack.top(),
        "No items in the list, top should throw an exception.");
  }
 
@@ -159,11 +159,11 @@ class TestNumStack {
  @Test
  void topAfterMutiplePops() {
    Entry entry = new Entry(Symbol.MINUS);
-   stack.push(entry);
-   stack.push(new Entry(2.98f));
+   numStack.push(entry);
+   numStack.push(new Entry(2.98f));
    // Adding two new items on to the list.
-   stack.pop();
-   Entry topEntry = stack.top();
+   numStack.pop();
+   Entry topEntry = numStack.top();
    assertEquals(entry, topEntry,
        "Checking whether the top-most item in the array equates "
        + "to the actual top value within the array.");
