@@ -51,7 +51,7 @@ class TestOpStack {
 //   Entry entry = new Entry(5.0f);
    opStack.push(Symbol.DIVIDE);
    Symbol poppedEntry = opStack.pop();
-   assertEquals(poppedEntry, 5, "Pushing a five then popping it should return 5.");
+   assertEquals(poppedEntry, Symbol.DIVIDE, "Pushing a divide then popping it should return divide.");
    assertEquals(opStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
    assertThrows(EmptyStackException.class, () -> opStack.pop(),
        "Push, pop; pop should throw an exception.");
