@@ -5,11 +5,11 @@ import java.util.EmptyStackException;
 import java.util.List;
 
 /**
- * A representation of a stack for storing values in the form of Symbols.
+ * A representation of a stack for storing values in the form of Strings.
  * Provides operations for the stack such as push, pop, and top.
- * The stack can store Symbols.
+ * The stack can store Strings.
  * The stack can be manipulated using the methods push, pop, and top.
- * This class supports ONLY Symbols.
+ * This class supports ONLY Strings.
  * 
  * @author Reisha Tailor
  */
@@ -24,9 +24,9 @@ public class StrStack {
   }
 
   /**
-   * Pushes a symbol on to the stack.
+   * Pushes a string on to the stack.
    * 
-   * @param symbol The symbol which would be pushed on to the stack.
+   * @param string The string which would be pushed on to the stack.
    */
   public void push(String string) {
     Entry entry = new Entry(string);
@@ -35,11 +35,11 @@ public class StrStack {
   }
 
   /**
-   * Pops the stop symbol from the stack.
+   * Pops the top string from the stack.
    * 
    * @return The popped value.
    * @throws EmptyStackException if the stack is empty.
-   * @throws BadTypeException if the top entry is not a symbol.
+   * @throws BadTypeException if the top entry is not a string.
    */
   public String pop() throws EmptyStackException, BadTypeException {
     try {
@@ -57,7 +57,7 @@ public class StrStack {
    * 
    * @return The top value.
    * @throws EmptyStackException if the stack is empty.
-   * @throws BadTypeException if the top entry is not a symbol.
+   * @throws BadTypeException if the top entry is not a string.
    */
   public String top() throws EmptyStackException, BadTypeException {
     if (this.size == 0) {
