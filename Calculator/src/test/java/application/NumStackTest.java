@@ -4,10 +4,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class NumStackTest {
+  private NumStack numStack;
 
-  @Test
-  void test() {
-    fail("Not yet implemented");
+  @BeforeEach
+  public void setup() {
+    numStack = new NumStack();
   }
 
 }
