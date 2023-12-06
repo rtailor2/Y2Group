@@ -18,7 +18,7 @@ class TestNumStack {
  // Testing a newly created stack to see that it has size zero.
  // Title: TestStack Test 1 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
- void testStackSizeZero() {
+ void testNumStackSizeZero() {
    assertEquals(numStack.size(), 0, "Test a newly created stack to see that it has size zero.");
  }
 
@@ -107,7 +107,7 @@ class TestNumStack {
  // Test 8
  // Testing that the item at the top of the stack can be viewed without removing it.
  @Test
- void topStackNoItems() {
+ void topNumStackNoItems() {
    assertThrows(EmptyStackException.class, () -> numStack.top(),
        "No items in the list, top should throw an exception.");
  }
@@ -116,7 +116,7 @@ class TestNumStack {
  // Testing that the item at the top of the list can be viewed without removing it if there is only
  // one item in the list.
  @Test
- void topStackOneItem() {
+ void topNumStackOneItem() {
    Entry entry = new Entry(4.6f);
    numStack.push(entry);
    Entry topEntry = numStack.top();
@@ -129,7 +129,7 @@ class TestNumStack {
  // Testing that the item at the top of the list can be viewed without removing it if there are
  // more than one items in the list.
  @Test
- void topStackMultipleItems() {
+ void topNumStackMultipleItems() {
    Entry entry = new Entry(Symbol.MINUS);
    numStack.push(entry);
    entry = new Entry(2.98f);
