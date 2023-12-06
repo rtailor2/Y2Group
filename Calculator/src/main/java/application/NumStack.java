@@ -15,8 +15,10 @@ public class NumStack {
   }
 
   public void push(Entry entry) {
-    entries.add(entry);
-    this.size++;
+    if (entry.getType() == Type.NUMBER) {
+      entries.add(entry);
+      this.size++;
+    }
   }
 
   public Entry pop() throws EmptyStackException {
