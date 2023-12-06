@@ -28,8 +28,8 @@ public class StrStack {
    * 
    * @param symbol The symbol which would be pushed on to the stack.
    */
-  public void push(Symbol symbol) {
-    Entry entry = new Entry(symbol);
+  public void push(String string) {
+    Entry entry = new Entry(string);
     entries.add(entry);
     this.size++;
   }
@@ -41,12 +41,12 @@ public class StrStack {
    * @throws EmptyStackException if the stack is empty.
    * @throws BadTypeException if the top entry is not a symbol.
    */
-  public Symbol pop() throws EmptyStackException, BadTypeException {
+  public String pop() throws EmptyStackException, BadTypeException {
     try {
       Entry popped = this.entries.get(this.size - 1);
       this.entries.remove(this.size - 1);
       this.size--;
-      return popped.getSymbol();
+      return popped.getString();
     } catch (IndexOutOfBoundsException e) {
       throw new EmptyStackException();
     }
@@ -59,12 +59,12 @@ public class StrStack {
    * @throws EmptyStackException if the stack is empty.
    * @throws BadTypeException if the top entry is not a symbol.
    */
-  public Symbol top() throws EmptyStackException, BadTypeException {
+  public String top() throws EmptyStackException, BadTypeException {
     if (this.size == 0) {
       throw new EmptyStackException();
       // If there are no items left in the array list, an exception is thrown.
     } else {
-      Symbol popped = (this.entries.get(this.size - 1)).getSymbol();
+      String popped = (this.entries.get(this.size - 1)).getString();
       // Fetching the last item in the array before it'll be removed from the array.
       return popped; // Returning the popped item from the array.
     }
