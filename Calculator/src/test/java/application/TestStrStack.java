@@ -18,7 +18,7 @@ class TestStrStack {
  // Testing a newly created stack to see that it has size zero.
  // Title: TestStack Test 1 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
- void testOpStackSizeZero() {
+ void testStrStackSizeZero() {
    assertEquals(strStack.size(), 0, "Test a newly created stack to see that it has size zero.");
  }
 
@@ -107,7 +107,7 @@ class TestStrStack {
  // Test 8
  // Testing that the item at the top of the stack can be viewed without removing it.
  @Test
- void topOpStackNoItems() {
+ void topStrStackNoItems() {
    assertThrows(EmptyStackException.class, () -> strStack.top(),
        "No items in the list, top should throw an exception.");
  }
@@ -116,7 +116,7 @@ class TestStrStack {
  // Testing that the item at the top of the list can be viewed without removing it if there is only
  // one item in the list.
  @Test
- void topOpStackOneItem() throws EmptyStackException, BadTypeException {
+ void topStrStackOneItem() throws EmptyStackException, BadTypeException {
    String entry = "oneItem!";
    strStack.push(entry);
    String topEntry = strStack.top();
@@ -129,7 +129,7 @@ class TestStrStack {
  // Testing that the item at the top of the list can be viewed without removing it if there are
  // more than one items in the list.
  @Test
- void topOpStackMultipleItems() throws EmptyStackException, BadTypeException {
+ void topStrStackMultipleItems() throws EmptyStackException, BadTypeException {
    String entry = "more";
    strStack.push(entry);
    entry = "than one?!";
