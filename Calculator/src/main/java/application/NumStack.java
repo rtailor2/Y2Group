@@ -4,6 +4,15 @@ import java.util.ArrayList;
 import java.util.EmptyStackException;
 import java.util.List;
 
+/**
+ * A representation of a stack for storing numerical values in the form of floats.
+ * Provides operations for the stack such as push, pop, and top.
+ * The stack can store floating-point numbers.
+ * The stack can be manipulated using the methods push, pop, and top.
+ * This class supports ONLY numerical tokens.
+ * 
+ * @author Reisha Tailor
+ */
 public class NumStack {
   // private Stack<Entry> numStack;
 
@@ -14,12 +23,24 @@ public class NumStack {
     return this.size;
   }
 
+  /**
+   * Pushes a floating-point value on to the stack.
+   * 
+   * @param value The value which would be pushed on to the stack.
+   */
   public void push(float value) {
     Entry entry = new Entry(value);
     entries.add(entry);
     this.size++;
   }
 
+  /**
+   * Pops the top value from the stack.
+   * 
+   * @return The popped value.
+   * @throws EmptyStackException if the stack is empty.
+   * @throws BadTypeException if the top entry is not a number (float).
+   */
   public float pop() throws EmptyStackException, BadTypeException {
     try {
       Entry popped = this.entries.get(this.size - 1);
@@ -31,6 +52,13 @@ public class NumStack {
     }
   }
 
+  /**
+   * Gets the top value from the stack without removing it and returns it.
+   * 
+   * @return The top value.
+   * @throws EmptyStackException if the stack is empty.
+   * @throws BadTypeException if the top entry is not a number (float).
+   */
   public float top() throws EmptyStackException, BadTypeException {
     if (this.size == 0) {
       throw new EmptyStackException();
