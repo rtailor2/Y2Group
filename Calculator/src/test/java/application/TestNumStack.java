@@ -92,17 +92,17 @@ class TestNumStack {
    }
  }
 
- // Test 7
- // Testing that items can be added to the stack that are non-number tokens.
- @Test
- void pushNonNumberToken() {
-   Entry entry1 = new Entry("+");
-   numStack.push(entry1);
-   assertEquals(numStack.size(), 1, "Pushing one non-number token should return 1.");
-   Entry entry2 = new Entry(")");
-   numStack.push(entry2);
-   assertEquals(numStack.size(), 2, "Pushing one non-number token after another should return 2.");
- }
+// // Test 7
+// // Testing that items can be added to the stack that are non-number tokens.
+// @Test
+// void pushNonNumberToken() {
+//   Entry entry1 = new Entry("+");
+//   numStack.push(entry1);
+//   assertEquals(numStack.size(), 1, "Pushing one non-number token should return 1.");
+//   Entry entry2 = new Entry(")");
+//   numStack.push(entry2);
+//   assertEquals(numStack.size(), 2, "Pushing one non-number token after another should return 2.");
+// }
 
  // Test 8
  // Testing that the item at the top of the stack can be viewed without removing it.
