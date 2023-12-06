@@ -4,6 +4,15 @@ import java.util.ArrayList;
 import java.util.EmptyStackException;
 import java.util.List;
 
+/**
+ * A representation of a stack for storing values in the form of Symbols.
+ * Provides operations for the stack such as push, pop, and top.
+ * The stack can store Symbols.
+ * The stack can be manipulated using the methods push, pop, and top.
+ * This class supports ONLY Symbols.
+ * 
+ * @author Reisha Tailor
+ */
 public class OpStack {
   // private Stack<Entry> numStack;
 
@@ -14,12 +23,24 @@ public class OpStack {
     return this.size;
   }
 
+  /**
+   * Pushes a symbol on to the stack.
+   * 
+   * @param symbol The symbol which would be pushed on to the stack.
+   */
   public void push(Symbol symbol) {
     Entry entry = new Entry(symbol);
     entries.add(entry);
     this.size++;
   }
 
+  /**
+   * Pops the stop symbol from the stack.
+   * 
+   * @return The popped value.
+   * @throws EmptyStackException if the stack is empty.
+   * @throws BadTypeException if the top entry is not a symbol.
+   */
   public Symbol pop() throws EmptyStackException, BadTypeException {
     try {
       Entry popped = this.entries.get(this.size - 1);
@@ -36,7 +57,7 @@ public class OpStack {
    * 
    * @return The top value.
    * @throws EmptyStackException if the stack is empty.
-   * @throws BadTypeException if the top entry is not a number (float).
+   * @throws BadTypeException if the top entry is not a symbol.
    */
   public Symbol top() throws EmptyStackException, BadTypeException {
     if (this.size == 0) {
