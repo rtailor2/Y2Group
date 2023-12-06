@@ -28,7 +28,7 @@ public class OpStack {
    * 
    * @param value The value which would be pushed on to the stack.
    */
-  public void push(float value) {
+  public void push(Symbol value) {
     Entry entry = new Entry(value);
     entries.add(entry);
     this.size++;
@@ -41,7 +41,7 @@ public class OpStack {
    * @throws EmptyStackException if the stack is empty.
    * @throws BadTypeException if the top entry is not a number (float).
    */
-  public float pop() throws EmptyStackException, BadTypeException {
+  public Symbol pop() throws EmptyStackException, BadTypeException {
     try {
       Entry popped = this.entries.get(this.size - 1);
       this.entries.remove(this.size - 1);
@@ -59,12 +59,12 @@ public class OpStack {
    * @throws EmptyStackException if the stack is empty.
    * @throws BadTypeException if the top entry is not a number (float).
    */
-  public float top() throws EmptyStackException, BadTypeException {
+  public Symbol top() throws EmptyStackException, BadTypeException {
     if (this.size == 0) {
       throw new EmptyStackException();
       // If there are no items left in the array list, an exception is thrown.
     } else {
-      float popped = (this.entries.get(this.size - 1)).getValue();
+      Symbol popped = (this.entries.get(this.size - 1)).getValue();
       // Fetching the last item in the array before it'll be removed from the array.
       return popped; // Returning the popped item from the array.
     }
