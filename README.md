@@ -1,6 +1,23 @@
 # CS2800
 
-This repository has been created to store your CS2800 work.
+## Calculator
 
-You may edit it as you like, but please do not remove the default topics or the project members list. These need to stay as currently defined in order for your lecturer to be able to find and mark your work.
+This project consists of the Calculator application. This is a calculator that allows standard infix calculations and reverse polish notation that has a user interface.
 
+## Installation
+
+1. Clone the repository: 'git clone https://gitlab.cim.rhul.ac.uk/zlac336/CS2800.git'
+2. Navigate to the project directory: 'cd Calculator'
+3. Run any setup or installation commands needed.
+
+## Usage
+
+## Implemented Classes
+- **Entry:** Represents the possible datatypes in an expression.
+- **Stack**: Manages the entries and facades for entries.
+- **Symbol**: Enumerates non-number tokens possible in an expression.
+- **Type:** Enumerates different types of an Entry object.
+
+## Contact
+
+If there are any questions or suggestions, contact: Reisha Tailor at zlac336@live.rhul.ac.uk.
