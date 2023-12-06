@@ -29,7 +29,7 @@ class TestOpStack {
  void testPushIncreasesSize() {
    assertEquals(opStack.size(), 0, "Test that the size of the stack initally is 0.");
 //   Entry entry = new Entry(5);
-   opStack.push(5);
+   opStack.push(Symbol.RIGHT_BRACKET);
    assertEquals(opStack.size(), 1, "Test that the push increases the size of an empty stack.");
  }
 
@@ -49,8 +49,8 @@ class TestOpStack {
  @Test
  void pushThenPopThrowsException() throws BadTypeException {
 //   Entry entry = new Entry(5.0f);
-   opStack.push(5.0f);
-   float poppedEntry = opStack.pop();
+   opStack.push(Symbol.DIVIDE);
+   Symbol poppedEntry = opStack.pop();
    assertEquals(poppedEntry, 5, "Pushing a five then popping it should return 5.");
    assertEquals(opStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
    assertThrows(EmptyStackException.class, () -> opStack.pop(),
@@ -63,16 +63,16 @@ class TestOpStack {
  // Title: TestStack Test 5 Author: Dave Cohen Date: 09/10/2023 Availability: TDD Panpoto video
  @Test
  void pushTwiceThenPop() throws EmptyStackException, BadTypeException {
-   float entry1 = 5.9f;
+   Symbol entry1 = Symbol.LEFT_BRACKET;
    opStack.push(entry1);
    
-   entry1 = 17.3f;
+   entry1 = Symbol.TIME;
    opStack.push(entry1);
    
    assertEquals(opStack.size(), 2, "Pushing twice should give size 2.");
-   assertEquals(opStack.pop(), 17.3f,
+   assertEquals(opStack.pop(), Symbol.TIME,
        "Pushing twice then popping should return the second thing pushed.");
-   assertEquals(opStack.pop(), 5.9f,
+   assertEquals(opStack.pop(), Symbol.LEFT_BRACKET,
        "Pushing twice and then popping once should return the first thing pushed.");
    assertEquals(opStack.size(), 0, "Pushing a five then popping it should give an empty stack.");
    assertThrows(EmptyStackException.class, () -> opStack.pop(),
@@ -86,7 +86,7 @@ class TestOpStack {
  void pushLots() {
    
    for (int index = 0; index < 1000; index++) {
-     float entry = index + 5;
+     Symbol entry = Symbol.PLUS;
      opStack.push(entry);
      assertEquals(opStack.size, index + 1, "Pushing should increase the size.");
    }
@@ -117,9 +117,9 @@ class TestOpStack {
  // one item in the list.
  @Test
  void topNumStackOneItem() throws EmptyStackException, BadTypeException {
-   float entry = 4.6f;
+   Symbol entry = Symbol.LEFT_BRACKET;
    opStack.push(entry);
-   float topEntry = opStack.top();
+   Symbol topEntry = opStack.top();
    assertEquals(entry, topEntry,
        "Checking whether the top-most item in the array equates "
        + "to the actual top value within the array.");
@@ -130,12 +130,12 @@ class TestOpStack {
  // more than one items in the list.
  @Test
  void topNumStackMultipleItems() throws EmptyStackException, BadTypeException {
-   float entry = 1.38f;
+   Symbol entry = Symbol.TIME;
    opStack.push(entry);
-   entry = 2.98f;
+   entry = Symbol.DIVIDE;
    opStack.push(entry);
    // Adding two new items on to the list.
-   float topEntry = opStack.top();
+   Symbol topEntry = opStack.top();
    assertEquals(entry, topEntry,
        "Checking whether the top-most item in the array equates "
        + "to the actual top value within the array.");
@@ -146,7 +146,7 @@ class TestOpStack {
  // already been popped.
  @Test
  void topAfterOnePop() throws EmptyStackException, BadTypeException {
-   float entry = 3.54f;
+   Symbol entry = Symbol.MINUS;
    opStack.push(entry);
    opStack.pop();
    assertThrows(EmptyStackException.class, () -> opStack.top(),
@@ -158,12 +158,12 @@ class TestOpStack {
  // multiple items in the list.
  @Test
  void topAfterMutiplePops() throws EmptyStackException, BadTypeException {
-   float entry = 2.89f;
+   Symbol entry = Symbol.PLUS;
    opStack.push(entry);
-   opStack.push(2.98f);
+   opStack.push(Symbol.RIGHT_BRACKET);
    // Adding two new items on to the list.
    opStack.pop();
-   float topEntry = opStack.top();
+   Symbol topEntry = opStack.top();
    assertEquals(entry, topEntry,
        "Checking whether the top-most item in the array equates "
        + "to the actual top value within the array.");
