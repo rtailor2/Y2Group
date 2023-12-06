@@ -14,43 +14,33 @@ public class NumStack {
     return this.size;
   }
 
-  public void push(Entry entry) {
-    if (entry.getType() == Type.NUMBER) {
-      entries.add(entry);
-      this.size++;
-    }
+  public void push(float value) {
+    Entry entry = new Entry(value);
+    entries.add(entry);
+    this.size++;
   }
 
-  public Entry pop() throws EmptyStackException, BadTypeException {
+  public float pop() throws EmptyStackException, BadTypeException {
     try {
-
       Entry popped = this.entries.get(this.size - 1);
-
-      if (popped.getType() == Type.NUMBER) {
-        this.entries.remove(this.size - 1);
-        this.size--;
-        return popped;
-      } else {
-        throw new BadTypeException("Expected a number on the stack.");
-      }
+      this.entries.remove(this.size - 1);
+      this.size--;
+      return popped.getValue();
     } catch (IndexOutOfBoundsException e) {
       throw new EmptyStackException();
     }
-    
   }
 
-  public Entry top() throws EmptyStackException, BadTypeException {
+  public float top() throws EmptyStackException, BadTypeException {
     if (this.size == 0) {
       throw new EmptyStackException();
       // If there are no items left in the array list, an exception is thrown.
     } else {
-      Entry popped = this.entries.get(this.size - 1);
+      float popped = (this.entries.get(this.size - 1)).getValue();
       // Fetching the last item in the array before it'll be removed from the array.
-      if (popped.getType() == Type.NUMBER) {
-        return popped; // Returning the popped item from the array.
-      } else {
-        throw new BadTypeException("Expected a number on the stack.");
-      }
+      return popped; // Returning the popped item from the array.
     }
   }
 }
+
+
